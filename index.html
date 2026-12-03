@@ -11,48 +11,18 @@
 <meta property="og:description" content="Pequín, Xangai, Yiwu i Canton. Mapa interactiu i agenda definitiva del viatge.">
 <meta property="og:url" content="https://marcarasanz8-lab.github.io/viatge-xina-2026/">
 <meta property="og:image" content="https://marcarasanz8-lab.github.io/viatge-xina-2026/mapa-xina.png">
-<style>
-:root { color-scheme:light; --background:#fcf9f1; --foreground:#203735; --muted:#dce8df; --muted-foreground:#506862; --border:#a5b8ae; --viz-series-1:#00716b; --viz-series-2:#a84730; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--background); color:var(--foreground); font: 16px/1.6 system-ui,sans-serif; }
-main { width:min(100% - 2rem, 50rem); margin:auto; }
-header { margin:clamp(2rem, 7vw, 4.5rem) 0 2rem; }
-h1,h2 { margin:0; font-family:Georgia,serif; font-weight:normal; line-height:1.12; }
-h1 { font-size:clamp(2.8rem, 8vw, 5rem); letter-spacing:-.04em; margin:.15rem 0 .65rem; }
-h2 { font-size:clamp(1.65rem, 5vw, 2.1rem); }
-p { margin:.65rem 0; }
-a { color:#005c55; text-underline-offset:.18em; }
-.dates { color:var(--muted-foreground); font-weight:600; letter-spacing:.075em; }
-.route { color:var(--muted-foreground); font-size:1.05rem; }
-.actions { display:flex; flex-wrap:wrap; gap:.75rem; margin:1.15rem 0; }
-.share, .btn { display:inline-flex; justify-content:center; align-items:center; font:inherit; font-weight:650; background:var(--background); color:var(--foreground); text-decoration:none; border:1px solid var(--border); border-radius:.55rem; min-height:44px; padding:.35rem .85rem; cursor:pointer; }
-.share,.btn[aria-pressed="true"] { background:#174b43; color:#fff; border-color:#174b43; }
-a:focus-visible,button:focus-visible { outline:3px solid var(--viz-series-2); outline-offset:3px; }
-.text-small { font-size:.85rem; }
-.text-muted { color:var(--muted-foreground); }
-.xina-map { background:#edf2eb; margin-top:1rem; border-radius:.7rem; }
-#viatge-xina-mapa .xina-map button { font-size:clamp(.8rem, 2.4vw, 1rem); padding:.3rem .55rem; }
-.card,.agenda-note { background:#eaf1e8; border-radius:.55rem; padding:.8rem 1rem; }
-.agenda-note { background:#f1eade; }
-.city-section { padding:1.45rem 0; border-top:1px solid #cad5cd; }
-.city-section li { margin:.34rem 0; }
-.city-section ul { padding-left:1.3rem; }
-#programa { margin:2.5rem 0 1.4rem; }
-footer { padding:0 0 2rem; }
-</style>
-</head>
-<body>
+<meta name="theme-color" content="#f8f5ed">
+<link rel="stylesheet" href="style.css">
+<script defer src="guide.js"></script>
+</head><body>
+<header><div class="mast"><a href="#avui"><b lang="zh">中</b> Viatge a la Xina</a><span>DESEMBRE 2026</span></div></header>
 <main>
-<header>
-<div class="dates">6–14 DE DESEMBRE DE 2026</div>
-<h1>Viatge a la Xina</h1>
-<p class="route">Andorra → Barcelona → Pequín → Xangai → Yiwu → Canton → Pequín → Barcelona → Andorra</p>
-<div class="actions"><a class="share" href="https://wa.me/?text=Et%20comparteixo%20l%E2%80%99itinerari%20del%20viatge%20a%20la%20Xina%20(6%E2%80%9314%20de%20desembre).%20Hi%20trobar%C3%A0s%20el%20mapa%20interactiu%2C%20les%20visites%20i%20els%20horaris.%0A%0Ahttps%3A%2F%2Fmarcarasanz8-lab.github.io%2Fviatge-xina-2026%2F" target="_blank" rel="noopener">Comparteix per WhatsApp</a><a class="btn" href="#programa">Consulta el programa</a></div>
-</header>
-<section aria-labelledby="mapa-title">
-<h2 id="mapa-title">Mapa de la ruta</h2>
-<p>Toca una ciutat per veure les visites i el trajecte següent.</p>
-<section id="viatge-xina-mapa" lang="ca" aria-label="Ruta de Pequín a Canton">
+<section id="avui">
+<div class="hero"><img id="hero-photo" src="pequin.webp" alt=""><div class="shade"></div><span id="glyph" lang="zh" aria-hidden="true"></span><div class="hero-copy"><small id="hero-date"></small><h1 id="home-title">Viatge a la Xina</h1></div><span id="caption"></span></div>
+<div class="homegrid"><div><div id="upcoming"></div><div id="daily"></div></div><aside><h2>El recorregut</h2><p>Pequín → Xangai → Yiwu → Canton</p><a href="#mapa">Explora el mapa ↗</a><hr><h3>Comparteix la guia</h3><a class="share" href="https://wa.me/?text=Et%20comparteixo%20l%E2%80%99itinerari%20del%20viatge%20a%20la%20Xina%20(6%E2%80%9314%20de%20desembre).%20Hi%20trobar%C3%A0s%20el%20mapa%20interactiu%2C%20les%20visites%20i%20els%20horaris.%0A%0Ahttps%3A%2F%2Fmarcarasanz8-lab.github.io%2Fviatge-xina-2026%2F" target="_blank" rel="noopener">Comparteix per WhatsApp</a><p id="offline" role="status"></p></aside></div>
+</section>
+<section id="programa" hidden><small>6 — 14 de desembre</small><h1>Programa</h1><p>Tots els horaris són locals.</p><div id="day-picker" aria-label="Tria la jornada"></div><div id="day-content"></div></section>
+<section id="mapa" hidden><small>Les quatre ciutats</small><h1>Mapa de la ruta</h1><p>Tria una ciutat per consultar les visites i el trajecte següent.</p><section id="viatge-xina-mapa" lang="ca" aria-label="Ruta de Pequín a Canton">
 <style>
 #viatge-xina-mapa .xina-map { position:relative; aspect-ratio:600 / 370; }
 #viatge-xina-mapa .xina-map svg { display:block; width:100%; height:100%; }
@@ -132,33 +102,13 @@ footer { padding:0 0 2rem; }
   buttons.forEach((button, index) => button.addEventListener("click", () => {
     buttons.forEach((item, current) => item.setAttribute("aria-pressed", String(current === index)));
     marks.forEach((mark, current) => mark.classList.toggle("selected", current === index));
+    document.querySelectorAll("[data-info]").forEach((panel,i)=>panel.hidden=i!==index);
     cities[index].forEach((value, field) => { fields[field].textContent = value; });
   }));
 })();
 </script>
 </section>
-</section>
-<h2 id="programa">Programa del viatge</h2>
-<p class="text-muted">Agenda definitiva. Tots els horaris són locals.</p>
-<section class="city-section" id="pequin"><h2>Pequín 北京</h2><p>Pequín conserva l’eix de l’antiga capital imperial. La <strong>Ciutat Prohibida</strong> era la residència dels emperadors Ming i Qing, i al <strong>Temple del Cel</strong> es feien cerimònies per demanar bones collites. Els <em>hutongs</em> de Shichahai mostren la ciutat a escala de barri. <a href="https://whc.unesco.org/en/list/1714/" rel="noreferrer">Patrimoni de Pequín · UNESCO</a></p><ul>
-<li><strong>Diumenge 6</strong> · <strong>05.30 h</strong> · Sortida de la Cambra de Comerç d’Andorra i trasllat a l’aeroport de Barcelona. <strong>11.30 h</strong> · Vol CA846 a Pequín.</li>
-<li><strong>Dilluns 7</strong> · <strong>05.30 h</strong> · Arribada prevista a Pequín, recollida i trasllat a l’hotel.<br><strong>10.30 h</strong> · Trobada a la seu del Consell Xinès per a la Promoció del Comerç Internacional (CCPIT) amb el Departament de Cooperació Bilateral de la Cambra de Comerç Internacional de la Xina (CCOIC). Hi participen Xu Qiang, director del departament, Xia Tian, subdirector, Li Weixiao, cap de l’àrea europea, i Xu Jingyi, funcionària de la divisió europea.<br><strong>14.00 h</strong> · Visita a la fàbrica de vehicles elèctrics de Xiaomi Auto. A la tarda, recorregut pels hutongs de Shichahai i visita al barri de Nanluoguxiang.</li>
-<li><strong>Dimarts 8</strong> · Al matí, visita al Museu del Palau Imperial (Ciutat Prohibida). A la tarda, visita al Parc del Temple del Cel.<br><strong>16.00 h</strong> · Tren G13 de Pequín a Xangai. <strong>20.28 h</strong> · Arribada a Xangai, recollida i trasllat a l’hotel.</li>
-</ul></section>
-<section class="city-section" id="xangai"><h2>Xangai 上海</h2><p>Xangai es va obrir al comerç internacional el <strong>1843</strong>. El Jardí Yuyuan conserva el llegat Ming, el memorial del Primer Congrés recorda la reunió del Partit Comunista Xinès del <strong>1921</strong> i la Perla Oriental ofereix una vista del Xangai modern des de Pudong. <a href="https://www.meet-in-shanghai.net/en/huangpu-district/yu-garden-182016/" rel="noreferrer">Jardí Yuyuan</a> · <a href="https://www.yida1921.cn/en/about-us.html" rel="noreferrer">Memorial del Primer Congrés</a></p><ul>
-<li><strong>Dimecres 9</strong> · <strong>10.00 h</strong> · Visita a Meituan, plataforma de comerç, gastronomia, turisme i oci. A la tarda, visita al Museu Commemoratiu del I Congrés Nacional del Partit Comunista de la Xina, al mirador de la Torre de la Perla Oriental i al Museu d’Història de Xangai. Al vespre, sopar al restaurant de la torre.</li>
-<li><strong>Dijous 10</strong> · Al matí, visita al Jardí Yuyuan. A la tarda, visita al Centre d’Exposicions de Planificació Urbana de Xangai i passeig pel carrer de vianants de Nanjing.</li>
-<li><strong>Divendres 11</strong> · <strong>07.58 h</strong> · Tren G8961 de Xangai a Yiwu. <strong>09.42 h</strong> · Arribada a Yiwu.</li>
-</ul></section>
-<section class="city-section" id="yiwu"><h2>Yiwu 义乌</h2><p>Yiwu és a l’interior de Zhejiang. El mercat de petits articles que hi va obrir el <strong>1982</strong> va créixer fins a convertir-se en un centre majorista internacional. Les dues visites permeten veure el mercat físic i la seva evolució cap al comerç digital. <a href="https://english.scio.gov.cn/in-depth/2018-05/08/content_51178919.htm" rel="noreferrer">Història del mercat de Yiwu</a></p><ul>
-<li><strong>Divendres 11</strong> · Al matí, visita al Centre Mundial de Comerç Digital. A la tarda, visita a la Ciutat Internacional de Comerç.<br><strong>19.55 h</strong> · Vol CZ3303 de Yiwu a Canton. <strong>22.05 h</strong> · Arribada a Canton i trasllat a l’hotel.</li>
-</ul></section>
-<section class="city-section" id="canton"><h2>Canton 广州</h2><p>Canton, o Guangzhou, és la capital de Guangdong i un port històric del delta del riu de les Perles. La Casa del Clan Chen i el barri de Yongqingfang permeten veure l’arquitectura i les tradicions de la ciutat antiga. La torre i el creuer donen una altra perspectiva de la ciutat des del riu. <a href="https://english.scio.gov.cn/m/featured/chinakeywords/2024-08/30/content_117397193.htm" rel="noreferrer">Història comercial de Canton</a> · <a href="https://www.lw.gov.cn/ywb/fw/sh/content/post_10573842.html" rel="noreferrer">Patrimoni de Liwan</a></p><ul>
-<li><strong>Dissabte 12</strong> · <strong>10.30 h</strong> · Visita a Beijing Road, un dels principals carrers comercials de Canton.<br><strong>14.00 h</strong> · Visita al centre majorista OneLink International Plaza.<br><strong>16.30 h</strong> · Visita al Mercat d’Electrodomèstics de Haiyin. A la nit, creuer pel riu de les Perles.</li>
-<li><strong>Diumenge 13</strong> · Al matí, visita a la Torre de Canton. A la tarda, visita a la Casa del Clan Chen i al barri tradicional de Yongqingfang.<br><strong>20.45 h</strong> · Vol CA1366 de Canton a Pequín.</li>
-<li><strong>Dilluns 14</strong> · <strong>00.05 h</strong> · Arribada prevista a Pequín. <strong>03.15 h</strong> · Vol CA845 a Barcelona. <strong>08.05 h</strong> · Arribada prevista a Barcelona i trasllat de tornada a Andorra.</li>
-</ul></section>
-<footer><a class="share" href="https://wa.me/?text=Et%20comparteixo%20l%E2%80%99itinerari%20del%20viatge%20a%20la%20Xina%20(6%E2%80%9314%20de%20desembre).%20Hi%20trobar%C3%A0s%20el%20mapa%20interactiu%2C%20les%20visites%20i%20els%20horaris.%0A%0Ahttps%3A%2F%2Fmarcarasanz8-lab.github.io%2Fviatge-xina-2026%2F" target="_blank" rel="noopener">Comparteix per WhatsApp</a></footer>
-</main>
-</body>
-</html>
+<article class="cityinfo" data-info="0" ><img src="pequin.webp" alt=""><div><h3>Pequín 北京</h3><p>Pequín conserva l’eix de l’antiga capital imperial. La <strong>Ciutat Prohibida</strong> era la residència dels emperadors Ming i Qing, i al <strong>Temple del Cel</strong> es feien cerimònies per demanar bones collites. Els <em>hutongs</em> de Shichahai mostren la ciutat a escala de barri. <a href="https://whc.unesco.org/en/list/1714/" rel="noreferrer">Patrimoni de Pequín · UNESCO</a></p></div></article><article class="cityinfo" data-info="1" hidden><img src="xangai.webp" alt=""><div><h3>Xangai 上海</h3><p>Xangai es va obrir al comerç internacional el <strong>1843</strong>. El Jardí Yuyuan conserva el llegat Ming, el memorial del Primer Congrés recorda la reunió del Partit Comunista Xinès del <strong>1921</strong> i la Perla Oriental ofereix una vista del Xangai modern des de Pudong. <a href="https://www.meet-in-shanghai.net/en/huangpu-district/yu-garden-182016/" rel="noreferrer">Jardí Yuyuan</a> · <a href="https://www.yida1921.cn/en/about-us.html" rel="noreferrer">Memorial del Primer Congrés</a></p></div></article><article class="cityinfo" data-info="2" hidden><img src="yiwu.webp" alt=""><div><h3>Yiwu 义乌</h3><p>Yiwu és a l’interior de Zhejiang. El mercat de petits articles que hi va obrir el <strong>1982</strong> va créixer fins a convertir-se en un centre majorista internacional. Les dues visites permeten veure el mercat físic i la seva evolució cap al comerç digital. <a href="https://english.scio.gov.cn/in-depth/2018-05/08/content_51178919.htm" rel="noreferrer">Història del mercat de Yiwu</a></p></div></article><article class="cityinfo" data-info="3" hidden><img src="canton.webp" alt=""><div><h3>Canton 广州</h3><p>Canton, o Guangzhou, és la capital de Guangdong i un port històric del delta del riu de les Perles. La Casa del Clan Chen i el barri de Yongqingfang permeten veure l’arquitectura i les tradicions de la ciutat antiga. La torre i el creuer donen una altra perspectiva de la ciutat des del riu. <a href="https://english.scio.gov.cn/m/featured/chinakeywords/2024-08/30/content_117397193.htm" rel="noreferrer">Història comercial de Canton</a> · <a href="https://www.lw.gov.cn/ywb/fw/sh/content/post_10573842.html" rel="noreferrer">Patrimoni de Liwan</a></p></div></article></section>
+<section id="transports" hidden><small>Del 6 al 14 de desembre</small><h1>Transports</h1><p>Sortides i arribades en hora local.</p><div class="transfer">6 des. · 05.30 h · Trasllat de la Cambra de Comerç a l’aeroport de Barcelona.</div><div id="legs"></div><div class="transfer">14 des. · Trasllat de l’aeroport de Barcelona a Andorra després de l’arribada.</div></section>
+</main><footer><details><summary>Crèdits fotogràfics</summary><p>Fotografies de Wikimedia Commons, adaptades a WebP i enquadrades per a la guia. <a href="https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_20160323_01.jpg">Shujianyang</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_20251126.jpg">Supanut Arunoprayote</a> (<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:201706_Overview_of_Yiwu_International_Trading_Town.jpg">MNXANL</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:Canton_Tower_20241027_%28cropped%29.jpg">Tim Wu</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>)</p></details></footer>
+<nav aria-label="Navegació principal"><a href="#avui"><span aria-hidden="true">◉</span>Avui</a><a href="#programa"><span aria-hidden="true">▤</span>Programa</a><a href="#mapa"><span aria-hidden="true">⌖</span>Mapa</a><a href="#transports"><span aria-hidden="true">⇄</span>Transports</a></nav></body></html>
